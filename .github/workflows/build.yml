@@ -1,0 +1,27 @@
+name: Build iOS Dylib
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v4
+
+      - name: Run build script
+        run: |
+          chmod +x build-plain.sh
+          ./build-plain.sh || make
+
+      - name: Gather compiled dylib
+        run: |
+          mkdir -p output
+          find . -name "*.dylib" -exec cp {} output/ \;
+
+      - name: Upload dylib artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: compiled-dylib
+          path: output/*.dylib
