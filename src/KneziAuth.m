@@ -82,7 +82,7 @@ static void KZPost(NSString *path, NSDictionary *body,
     [req setValue:@"application/json" forHTTPHeaderField:@"Accept"];
     req.HTTPBody = [NSJSONSerialization dataWithJSONObject:body options:0 error:NULL];
 
-    [[NSURLSession sharedSession] dataTaskWithRequest:req
+    [[[NSURLSession sharedSession] dataTaskWithRequest:req
                                     completionHandler:^(NSData *data, NSURLResponse *resp, NSError *err) {
         NSInteger code = err ? -1 : [(NSHTTPURLResponse *)resp statusCode];
         id json = nil;
